@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#2f5d3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lighter">
+<meta name="description" content="Personal weight-loss companion — Bangladeshi halal meal plan, 30-min daily workouts, progress tracking.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Lighter — Weight-Loss Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <div class="greet" id="greet">Good morning</div>
+    <div class="date" id="date"></div>
+  </div>
+</header>
+
+<main class="app">
+
+  <!-- ============== DASHBOARD ============== -->
+  <section class="view" id="view-dashboard" data-screen-label="01 Dashboard">
+
+    <div class="hero">
+      <div class="label">Current weight</div>
+      <div class="weight-row">
+        <span class="now" id="hero-weight">86.0</span>
+        <span class="unit">kg</span>
+      </div>
+      <div class="delta" id="hero-delta" style="display:none"></div>
+
+      <div class="progress-block">
+        <div class="progress-bar"><div class="fill" id="progress-fill"></div></div>
+        <div class="progress-meta">
+          <span id="progress-pct">0% of goal</span>
+          <span id="progress-togo">21.0 kg to go</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">Plan week</div><div class="v" id="stat-week">Week 1</div><div class="sub" id="stat-week-sub">Foundation phase</div></div>
+      <div class="stat"><div class="k">Expected</div><div class="v" id="stat-target">85.3</div><div class="sub" id="stat-target-sub">kg this week</div></div>
+      <div class="stat"><div class="k">Calories</div><div class="v" id="stat-kcal">1500–1700</div><div class="sub" id="stat-kcal-sub">kcal target</div></div>
+      <div class="stat"><div class="k">Streak</div><div class="v" id="stat-streak">0 days</div><div class="sub" id="stat-streak-sub">tracking streak</div></div>
+    </div>
+
+    <h2 class="section-title">Today</h2>
+    <p class="section-sub">Tap to mark complete. Three or more keeps your streak alive.</p>
+    <div class="checklist" id="today-checklist"></div>
+
+    <h2 class="section-title">Daily reminder</h2>
+    <div class="quote" id="quote">Small actions, repeated daily, become the body you live in.</div>
+
+    <div class="safety mt-3">
+      <strong>When to stop and consult a doctor</strong>
+      Stop exercising and seek medical advice if you experience chest pain, dizziness, unusual shortness of breath, joint pain, or extreme fatigue. Always consult a physician before starting a new diet or exercise program.
+    </div>
+
+  </section>
+
+  <!-- ============== EXERCISE ============== -->
+  <section class="view" id="view-exercise" data-screen-label="02 Exercise">
+
+    <div class="card" style="background:transparent;border:0;padding:0;box-shadow:none">
+      <div class="row-between" style="margin-bottom:6px">
+        <h2 class="section-title" style="margin:0">6-Month Progression</h2>
+        <span class="pill" id="phase-label">Month 1 — Foundation</span>
+      </div>
+      <div class="phase" id="phase-bar"></div>
+      <p class="section-sub" style="margin-top:8px">Reps and durations grow each month — same moves, more capacity.</p>
+    </div>
+
+    <h2 class="section-title">This week</h2>
+    <div class="day-strip" id="day-strip"></div>
+
+    <div class="workout-card">
+      <div class="head">
+        <div>
+          <div class="name" id="workout-name">Walk + Mobility</div>
+          <div class="meta" id="workout-meta">Sun · Brisk walk + full-body stretch · 30 min</div>
+        </div>
+        <span class="pill amber">30 min</span>
+      </div>
+      <div class="exercise-list" id="exercise-list"></div>
+    </div>
+
+    <h2 class="section-title">Warm-up &amp; cool-down</h2>
+    <div class="card">
+      <div class="card-h"><h3>Before every session</h3><span class="meta">3–4 min</span></div>
+      <ul style="font-size:14px;color:var(--ink-2);line-height:1.7">
+        <li>• March in place — 60 seconds</li>
+        <li>• Arm circles forward + backward — 30s each</li>
+        <li>• Slow body-weight squats — 10 reps</li>
+        <li>• Neck rolls + shoulder rolls — 30s</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-h"><h3>After every session</h3><span class="meta">3–4 min</span></div>
+      <ul style="font-size:14px;color:var(--ink-2);line-height:1.7">
+        <li>• Standing forward fold — 45s, soft knees</li>
+        <li>• Quad stretch — 30s each side</li>
+        <li>• Chest opener (clasp hands behind) — 30s</li>
+        <li>• 5 slow breaths — 4 in, 6 out</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">Desk-day reset</h2>
+    <p class="section-sub">Run this every 60–90 minutes between teaching, research, or screen work.</p>
+    <div class="card">
+      <ul style="font-size:14px;color:var(--ink-2);line-height:1.7">
+        <li>• Stand and walk for 2 minutes — to the window, the corridor, anywhere</li>
+        <li>• Roll shoulders back 10 times, then forward 10</li>
+        <li>• Doorway chest stretch — 30s each side</li>
+        <li>• Standing hamstring stretch on a chair — 30s each leg</li>
+        <li>• 10 calf raises while waiting for tea/water</li>
+        <li>• Look at something 6 metres away for 20 seconds (eye reset)</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">Walking goals</h2>
+    <div class="card">
+      <ul style="font-size:14px;color:var(--ink-2);line-height:1.7">
+        <li>• <strong>Daily floor:</strong> 6,000 steps — non-negotiable</li>
+        <li>• <strong>Working target:</strong> 8,000 steps by end of Month 2</li>
+        <li>• <strong>Weekend boost:</strong> One 45–60 min walk Saturday morning</li>
+        <li>• Park further from your office; take stairs over lifts</li>
+        <li>• A 10-minute walk after lunch lowers blood sugar spikes</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- ============== MEALS ============== -->
+  <section class="view" id="view-meals" data-screen-label="03 Meals">
+
+    <h2 class="section-title">Daily targets</h2>
+    <p class="section-sub">Estimated for moderate activity. Adjust ±100 kcal if hunger or progress drift.</p>
+    <div class="macro-row">
+      <div class="macro"><div class="k">Calories</div><div class="v">1500–1700</div><div class="u">kcal/day</div></div>
+      <div class="macro"><div class="k">Protein</div><div class="v">90–120</div><div class="u">grams</div></div>
+      <div class="macro"><div class="k">Carbs</div><div class="v">150–180</div><div class="u">grams</div></div>
+      <div class="macro"><div class="k">Fats</div><div class="v">45–55</div><div class="u">grams</div></div>
+    </div>
+
+    <h2 class="section-title">7-day rotation</h2>
+    <p class="section-sub">All halal, all Bangladeshi pantry. Pick the day, eat from the card.</p>
+    <div class="day-strip" id="meal-day-strip"></div>
+
+    <div class="workout-card">
+      <div class="head">
+        <div>
+          <div class="name" id="meal-day-title">Sunday</div>
+          <div class="meta">Breakfast · Lunch · Snack · Dinner</div>
+        </div>
+        <span class="pill" id="meal-kcal-total">~1560 kcal</span>
+      </div>
+      <div id="meal-list"></div>
+    </div>
+
+    <h2 class="section-title">Rice &amp; portion guide</h2>
+    <div class="card">
+      <ul style="font-size:14px;color:var(--ink-2);line-height:1.7">
+        <li>• <strong>One serving = ½ cooked cup (~75 g)</strong> — about a small fist</li>
+        <li>• Half your plate should always be vegetables and salad</li>
+        <li>• A palm-size piece of protein (chicken, fish, dal) per meal</li>
+        <li>• Switch white rice for ruti (1–2 pieces) at dinner three nights a week</li>
+        <li>• Put rice <em>last</em> on your plate — vegetables and protein first</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">Halal protein options</h2>
+    <div class="card">
+      <ul style="font-size:14px;color:var(--ink-2);line-height:1.7">
+        <li>• <strong>Eggs</strong> — 2 boiled or omelette, daily</li>
+        <li>• <strong>Chicken breast</strong> — palm-size, skin removed</li>
+        <li>• <strong>Fish</strong> — rui, tilapia, pangash, hilsa (light curry, not deep-fried)</li>
+        <li>• <strong>Lean beef</strong> — once weekly, palm-size, trimmed</li>
+        <li>• <strong>Lentils &amp; chickpeas</strong> — masoor, moong, mung, chola</li>
+        <li>• <strong>Yogurt</strong> — plain doi, not mishti doi</li>
+        <li>• <strong>Nuts</strong> — small handful (peanuts, almonds, walnuts)</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">Hydration</h2>
+    <div class="card">
+      <ul style="font-size:14px;color:var(--ink-2);line-height:1.7">
+        <li>• <strong>2–2.5 litres</strong> water per day (8–10 glasses)</li>
+        <li>• 1 glass on waking, 1 glass before each meal</li>
+        <li>• Tea/coffee: max 3 cups, no sugar — milk in moderation</li>
+        <li>• Replace one daily tea with green tea</li>
+        <li>• Avoid soft drinks, fruit juice, and energy drinks entirely</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">Reduce or avoid</h2>
+    <div class="card">
+      <ul style="font-size:14px;color:var(--ink-2);line-height:1.7">
+        <li>• Deep-fried snacks (singara, samosa, puri, piaju) — special-occasion only</li>
+        <li>• Sugary sweets (mishti, jilapi) — once a week, small portion</li>
+        <li>• White flour breads, biscuits, cakes — replace with atta ruti or oats</li>
+        <li>• Sweetened condensed milk — try unsweetened or reduced quantity</li>
+        <li>• Excess oil in cooking — keep to 3 tsp per meal for the whole pot</li>
+        <li>• Late-night eating — finish dinner 3 hours before sleep</li>
+      </ul>
+    </div>
+
+    <h2 class="section-title">Busy academic days</h2>
+    <div class="card">
+      <ul style="font-size:14px;color:var(--ink-2);line-height:1.7">
+        <li>• Pre-pack 2 boiled eggs + cucumber sticks for the office fridge</li>
+        <li>• Carry a steel water bottle to every lecture and meeting</li>
+        <li>• Roasted chickpeas in your bag for the long teaching block</li>
+        <li>• If a meeting runs through lunch, eat half your rice portion that evening</li>
+        <li>• Decline office sweets politely — keep one almond pack as your "snack"</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <!-- ============== PROGRESS ============== -->
+  <section class="view" id="view-progress" data-screen-label="04 Progress">
+
+    <h2 class="section-title">Your trend</h2>
+    <div class="card" style="padding:14px">
+      <div class="row-between" style="margin-bottom:8px">
+        <span class="muted">Weight (kg) over 6 months</span>
+        <span class="muted" id="summary-entries">0 entries</span>
+      </div>
+      <div id="chart-wrap">
+        <canvas id="chart"></canvas>
+        <div class="chart-empty" id="chart-empty">Add your first weight to see the trend.</div>
+      </div>
+      <div class="row-between mt-2">
+        <span class="muted">Total change</span>
+        <strong id="summary-lost" style="color:var(--moss);font-size:15px">—</strong>
+      </div>
+    </div>
+
+    <h2 class="section-title">Log today</h2>
+    <form class="card" onsubmit="saveEntry(event)">
+      <div class="field-row">
+        <div class="field"><label>Date</label><input type="date" id="in-date"></div>
+        <div class="field"><label>Weight (kg) *</label><input type="number" id="in-weight" step="0.1" required placeholder="86.0"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Waist (cm)</label><input type="number" id="in-waist" step="0.1" placeholder="optional"></div>
+        <div class="field"><label>Water (cups)</label><input type="number" id="in-water" min="0" max="20" placeholder="0–20"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Sleep (hours)</label><input type="number" id="in-sleep" step="0.5" placeholder="hours"></div>
+        <div class="field"><label>Steps / minutes</label><input type="number" id="in-steps" placeholder="optional"></div>
+      </div>
+      <div class="field">
+        <label>Mood</label>
+        <select id="in-mood">
+          <option value="">—</option>
+          <option>Energetic 💪</option>
+          <option>Steady 🙂</option>
+          <option>Tired 😴</option>
+          <option>Stressed 😬</option>
+          <option>Hungry 🍽️</option>
+          <option>Motivated ✨</option>
+        </select>
+      </div>
+      <div class="field"><label>Notes</label><textarea id="in-notes" placeholder="How did the day go?"></textarea></div>
+      <button type="submit" class="btn block">Save entry</button>
+    </form>
+
+    <h2 class="section-title">Last 4 weeks</h2>
+    <div class="card">
+      <p class="muted" style="font-size:12.5px">Each square is a day. Filled = 5+ tasks done. Soft fill = 2–4. Today is outlined.</p>
+      <div class="week-grid" id="week-grid"></div>
+    </div>
+
+    <h2 class="section-title">History</h2>
+    <div class="card">
+      <div class="entries" id="entry-list"></div>
+    </div>
+
+    <h2 class="section-title">Your data</h2>
+    <div class="card">
+      <p class="muted mt-2" style="margin-top:0">Everything is saved on this phone using your browser's local storage. Nothing is sent anywhere.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn ghost sm" onclick="exportData()">Export JSON</button>
+        <label class="btn ghost sm" style="cursor:pointer;margin:0">Import JSON
+          <input type="file" accept="application/json" style="display:none" onchange="importData(this)">
+        </label>
+        <button class="btn ghost sm" onclick="clearData()" style="color:var(--rose);border-color:#e9c4be">Erase all</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============== ADVICE ============== -->
+  <section class="view" id="view-advice" data-screen-label="05 Advice">
+
+    <h2 class="section-title">Lifestyle &amp; habits</h2>
+    <p class="section-sub">Tap any topic to expand — written for an academic, screen-heavy day.</p>
+
+    <div class="advice-card">
+      <details open>
+        <summary>
+          <div class="ico-circle">S</div>
+          <div class="t">Sleep — protect 7 hours</div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+        </summary>
+        <div class="body">
+          <p>Poor sleep raises hunger hormones (ghrelin) and crushes will-power. Even one short night undoes a careful diet day.</p>
+          <ul>
+            <li>Same bed-time and wake-time, even on weekends — within 30 minutes</li>
+            <li>No screens in the last 30 minutes; read a paper book or do gentle stretching</li>
+            <li>Bedroom dark, cool, and as quiet as you can manage</li>
+            <li>No caffeine after 3 pm — that includes tea</li>
+            <li>If your mind races at night, write tomorrow's three priorities on paper before lights-out</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="advice-card">
+      <details>
+        <summary>
+          <div class="ico-circle amber">M</div>
+          <div class="t">Stress &amp; mind — guard the academic mind</div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+        </summary>
+        <div class="body">
+          <p>Stress drives emotional eating, especially in the late evening. Your brain reaches for fast carbs because it's tired, not hungry.</p>
+          <ul>
+            <li>Box breathing between meetings: 4 in, 4 hold, 4 out, 4 hold — 4 rounds</li>
+            <li>Write down what's actually worrying you; on paper, problems shrink</li>
+            <li>Walk for 10 minutes after a difficult class instead of reaching for snacks</li>
+            <li>Five minutes of dua, dhikr, or quiet sitting before bed lowers cortisol</li>
+            <li>Talk to a trusted colleague when workload spikes — don't carry it alone</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="advice-card">
+      <details>
+        <summary>
+          <div class="ico-circle sky">T</div>
+          <div class="t">Screen-time &amp; posture</div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+        </summary>
+        <div class="body">
+          <p>Sitting is metabolically very different from standing — even if you exercise daily, long sitting hours blunt your progress.</p>
+          <ul>
+            <li>90-minute rule: every 90 minutes, stand and move for 2 minutes minimum</li>
+            <li>Top of the screen at eye level, elbows at 90°, feet flat on the floor</li>
+            <li>Lumbar support — a small rolled towel or cushion at the lower back</li>
+            <li>Take phone calls walking around the office or corridor</li>
+            <li>Hold one weekly meeting as a "walking meeting" if possible</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="advice-card">
+      <details>
+        <summary>
+          <div class="ico-circle gold">W</div>
+          <div class="t">Walking goals on a busy schedule</div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+        </summary>
+        <div class="body">
+          <p>Walking is the single most under-rated tool you have. Free, joint-friendly, and it stacks invisibly across the day.</p>
+          <ul>
+            <li>Morning: 10 minutes outdoors right after fajr or breakfast — sunlight + steps</li>
+            <li>Between classes: take the long route; stairs always over lifts</li>
+            <li>After lunch: 10–15 minute walk — biggest single drop in blood sugar spike</li>
+            <li>Evening: 15–20 minute family walk if possible — habit + connection</li>
+            <li>Keep a comfortable second pair of shoes at the office</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="advice-card">
+      <details>
+        <summary>
+          <div class="ico-circle">C</div>
+          <div class="t">Reducing cravings</div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+        </summary>
+        <div class="body">
+          <p>Cravings peak around 4–5 pm and after dinner. They pass in about 15 minutes if you redirect.</p>
+          <ul>
+            <li>Drink a full glass of water and wait 10 minutes — usually it was thirst</li>
+            <li>Have protein at every meal — it's the strongest hunger stabilizer</li>
+            <li>Keep tempting foods out of the house entirely; don't rely on willpower</li>
+            <li>Have one planned "treat" per week so deprivation never builds up</li>
+            <li>Brush your teeth right after dinner — signals "kitchen is closed"</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="advice-card">
+      <details>
+        <summary>
+          <div class="ico-circle amber">F</div>
+          <div class="t">Family meals &amp; social events</div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+        </summary>
+        <div class="body">
+          <p>You will eat dawat. Plan for it — don't fight it.</p>
+          <ul>
+            <li>Eat a small protein snack 30 minutes before so you arrive less hungry</li>
+            <li>Half the plate vegetables/salad first, then protein, then a small rice portion</li>
+            <li>One serving of dessert — savour it, no second helping</li>
+            <li>Drink water, not soft drinks or sugary borhani</li>
+            <li>Walk for 15 minutes after the meal — turn it into a family activity</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="advice-card">
+      <details>
+        <summary>
+          <div class="ico-circle sky">B</div>
+          <div class="t">Busy academic weeks &amp; long sessions</div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+        </summary>
+        <div class="body">
+          <p>The week before exams or a paper deadline is when habits collapse. Pre-decide your defaults.</p>
+          <ul>
+            <li>Lower the bar, don't quit: a 10-minute walk counts on the worst day</li>
+            <li>Pre-batch 2 lunches on Saturday (chicken + vegetables + dal)</li>
+            <li>Two emergency office snacks: roasted chana + a fruit</li>
+            <li>Schedule workouts as calendar blocks like meetings — defend them</li>
+            <li>Sleep first. Skipping sleep to grade papers costs you the next two days</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="advice-card">
+      <details>
+        <summary>
+          <div class="ico-circle">R</div>
+          <div class="t">Healthy habits during Ramadan</div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+        </summary>
+        <div class="body">
+          <p>Ramadan can be a powerful reset if you treat it as a fast, not a feast.</p>
+          <ul>
+            <li><strong>Iftar:</strong> Open with dates + water, then a small bowl of soup; wait 20 minutes before the main meal</li>
+            <li>Skip deep-fried iftar items — chola, salad, fruit, grilled chicken instead</li>
+            <li><strong>Suhoor:</strong> Eggs, oats, yogurt, banana — slow-burning food keeps you steady</li>
+            <li>Drink water steadily between iftar and sleep — aim for 8 glasses across the night</li>
+            <li>Walk gently after taraweeh — easier than a workout and very effective</li>
+            <li>Keep weighing yourself once weekly — Ramadan is not a free pass</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="advice-card">
+      <details>
+        <summary>
+          <div class="ico-circle rose">!</div>
+          <div class="t">When weight loss slows down</div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+        </summary>
+        <div class="body">
+          <p>Plateaus are normal — they happen at weeks 4–6 and again around 10–12. They are not failure.</p>
+          <ul>
+            <li>Stay patient for 10–14 days before changing anything</li>
+            <li>Re-measure portions — they tend to creep up by 20–30%</li>
+            <li>Add one more workout day or extend each by 5 minutes</li>
+            <li>Increase non-exercise movement: more walking, less sitting</li>
+            <li>Sleep and stress: check both before assuming the diet is failing</li>
+            <li>If a real plateau lasts &gt;3 weeks, drop daily intake by 100 kcal</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="advice-card">
+      <details>
+        <summary>
+          <div class="ico-circle gold">G</div>
+          <div class="t">Realistic expectations &amp; avoiding burnout</div>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+        </summary>
+        <div class="body">
+          <p><strong>Honest note about your goal:</strong> 21 kg in 6 months is at the upper edge of safe. A more sustainable target is around <strong>0.6–0.8 kg per week</strong>, which lands you near 68–70 kg by month 6, with continued progress to 65 kg by month 8–9.</p>
+          <ul>
+            <li>Lose weight slow enough to keep your muscle — protein and strength training</li>
+            <li>Take one full rest day every week — recovery is part of the plan</li>
+            <li>Take a "maintenance week" every 6 weeks — eat at maintenance, no deficit</li>
+            <li>Track measurements, photos, and how clothes fit — not just the scale</li>
+            <li>Celebrate non-scale wins: stairs without breath, deeper sleep, calmer mood</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="safety mt-3">
+      <strong>Health &amp; safety reminder</strong>
+      Consult your physician before starting this plan, especially if you have hypertension, diabetes, thyroid issues, or any heart condition. Stop and seek care for chest pain, dizziness, unusual shortness of breath, severe joint pain, or extreme fatigue.
+    </div>
+
+  </section>
+
+</main>
+
+<!-- Bottom tabs -->
+<nav class="tabbar" aria-label="Sections">
+  <button class="active" data-tab="dashboard">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+    Home
+  </button>
+  <button data-tab="exercise">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M3 9l3-3 3 3"/><path d="M21 15l-3 3-3-3"/><path d="M9 3l3 3-3 3"/><path d="M15 21l-3-3 3-3"/></svg>
+    Exercise
+  </button>
+  <button data-tab="meals">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M4 4v8a4 4 0 0 0 8 0V4"/><path d="M8 4v16"/><path d="M16 4c2 4 2 8 0 12v8"/></svg>
+    Meals
+  </button>
+  <button data-tab="progress">
+    <svg class="ico" viewBox="0 0 24 24"><polyline points="3,17 9,11 13,15 21,7"/><polyline points="14,7 21,7 21,14"/></svg>
+    Progress
+  </button>
+  <button data-tab="advice">
+    <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><circle cx="12" cy="16.5" r="0.6" fill="currentColor"/></svg>
+    Advice
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
